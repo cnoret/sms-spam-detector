@@ -1,6 +1,6 @@
 # SMS Spam Detector: A Deep Learning Spam Filter, Checked Against a Baseline
 
-[![Live App](https://img.shields.io/badge/Live_App-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://cnoret-sms-spam-detector.hf.space/)
+[![Live App](https://img.shields.io/badge/Live_App-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://sms-spam-detector-cnoret.streamlit.app/)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/cnoret/sms-spam-detector/blob/main/notebook/sms_spam_detector.ipynb)
 [![Tests](https://github.com/cnoret/sms-spam-detector/actions/workflows/tests.yml/badge.svg)](https://github.com/cnoret/sms-spam-detector/actions/workflows/tests.yml)
 [![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)](https://www.python.org/)
@@ -13,7 +13,7 @@
 
 `Data:` 5,572 SMS · 5,158 unique after deduplication · 12.4% spam · English, UCI SMS Spam Collection (early 2010s)
 
-`Live app:` [Hugging Face Spaces](https://cnoret-sms-spam-detector.hf.space/) · [Streamlit Cloud](https://sms-spam-detector-cnoret.streamlit.app/) (free hosting: the app may take up to a minute to wake up)
+`Live app:` [Streamlit Cloud](https://sms-spam-detector-cnoret.streamlit.app/) (free hosting: the app may take up to a minute to wake up)
 
 ![App Screenshot](https://raw.githubusercontent.com/cnoret/sms-spam-detector/main/img/screenshot.png)
 
