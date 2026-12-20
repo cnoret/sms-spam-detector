@@ -26,8 +26,8 @@
 - Set up a leak-free evaluation (deduplication, stratified split, threshold chosen out of fold) in a reproducible `train.py`, shared by every model
 - Benchmarked the network against a **TF-IDF + logistic regression** baseline and against the first version of the network, on the same held-out messages
 - Built an interactive **Streamlit** web app: pick the model, see both models' scores side by side, a word-by-word explanation of the decision, and the test-set confusion matrices
-- Containerized with **Docker** and deployed on both **Hugging Face Spaces** and **Streamlit Cloud**
-- Added **pytest** and **Streamlit AppTest** checks, run with **ruff** on every push and pull request with **GitHub Actions**, which also syncs `main` to Hugging Face Spaces
+- Containerized with **Docker** and deployed on **Streamlit Cloud**
+- Added **pytest** and **Streamlit AppTest** checks, run with **ruff** on every push and pull request with **GitHub Actions**
 
 ## Tech Stack
 
@@ -40,7 +40,7 @@
 | Visualization | Plotly |
 | Containerization | Docker |
 | Tests | pytest, Streamlit AppTest, ruff |
-| CI/CD | GitHub Actions (tests on every push and PR, sync to Hugging Face Spaces) |
+| CI/CD | GitHub Actions (tests on every push and PR) |
 
 ## Data Insights
 
@@ -147,7 +147,7 @@ streamlit run app.py
 ├── tests/                 # pytest + Streamlit AppTest
 ├── img/                   # README screenshot, word cloud mask
 ├── .streamlit/            # App theme
-├── .github/workflows/     # Tests, sync to Hugging Face
+├── .github/workflows/     # Tests
 ├── Dockerfile
 ├── ruff.toml
 ├── requirements.txt       # App
