@@ -7,7 +7,7 @@
 [![TensorFlow](https://img.shields.io/badge/TensorFlow-2.21-FF6F00?logo=tensorflow&logoColor=white)](https://www.tensorflow.org/)
 [![Keras](https://img.shields.io/badge/Keras-3-D00000?logo=keras&logoColor=white)](https://keras.io/)
 [![scikit-learn](https://img.shields.io/badge/scikit--learn-1.7-F7931E?logo=scikitlearn&logoColor=white)](https://scikit-learn.org/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-brightgreen.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 
 **A Keras network reading both words and characters lifts spam F1 from 0.856 to 0.964 under a leak-free evaluation, flagging a single legitimate SMS out of 1,032 held-out messages, on par with a TF-IDF + logistic regression baseline (0.972).**
 
@@ -166,4 +166,4 @@ Trained on ~5,500 messages from the [UCI SMS Spam Collection](https://archive.ic
 
 ## License
 
-[MIT](LICENSE)
+[MITNC-1.0 (MIT + No Claude)](LICENSE)
