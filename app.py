@@ -185,37 +185,37 @@ st.markdown(
     f"""
     <style>
       footer {{ visibility: hidden; }}
-      .block-container {{ padding-top: 4.75rem; max-width: 1200px; }}
-      .app-header {{ display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
-                     margin-bottom: 0.4rem; }}
-      .app-logo {{ width: 36px; height: 36px; border-radius: 9px; background: {ACCENT};
+      .block-container {{ padding-top: 4.75rem; padding-bottom: 4rem;
+                          max-width: 1200px; }}
+      [class*="st-key-card"] {{ background: #FFFFFF; }}
+      .app-header {{ display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }}
+      .app-logo {{ width: 36px; height: 36px; border-radius: 8px; background: {ACCENT};
                    display: flex; align-items: center; justify-content: center; }}
-      .app-title {{ font-size: 1.45rem; font-weight: 700; color: #111827; }}
-      .app-badge {{ font-size: 0.75rem; font-weight: 500; color: #374151;
-                    background: #F3F4F6; border: 1px solid #E5E7EB; border-radius: 999px;
-                    padding: 2px 10px; }}
-      .app-subtitle {{ color: {MUTED}; margin: 0 0 1rem 0; }}
-      .verdict {{ display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }}
-      .verdict-icon {{ width: 48px; height: 48px; border-radius: 12px; display: flex;
-                       align-items: center; justify-content: center; flex: none; }}
-      .verdict-label {{ font-size: 1.6rem; font-weight: 700; line-height: 1.1; }}
+      .app-subtitle {{ color: {MUTED}; margin: 0 0 16px; }}
+      .verdict-label {{ font-size: 1.75rem; font-weight: 600; line-height: 1.15; }}
       .muted {{ color: {MUTED}; font-size: 0.85rem; }}
       .proba-row {{ display: flex; justify-content: space-between; font-size: 0.85rem;
-                    margin-bottom: 6px; }}
-      .proba-track {{ position: relative; height: 10px; background: #EEF0F3;
+                    margin: 16px 0 8px; }}
+      .proba-track {{ position: relative; height: 8px; background: #EEF0F3;
                       border-radius: 999px; }}
-      .proba-fill {{ height: 10px; border-radius: 999px; }}
-      .proba-threshold {{ position: absolute; top: -5px; width: 2px; height: 20px;
+      .proba-fill {{ height: 8px; border-radius: 999px; }}
+      .proba-threshold {{ position: absolute; top: -4px; width: 2px; height: 16px;
                           background: #111827; }}
       .mono {{ font-variant-numeric: tabular-nums; font-weight: 500; }}
-      .compare {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
-                  font-size: 0.9rem; margin-top: 6px; }}
-      .section-sep {{ border-top: 1px solid #E5E7EB; margin: 16px 0 12px; }}
-      .words {{ font-size: 1rem; line-height: 2.1; }}
+      .compare {{ display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px;
+                  font-size: 0.9rem; }}
+      .section-sep {{ border-top: 1px solid #E5E7EB; margin: 16px 0; }}
+      .result-heading {{ font-weight: 600; font-size: 0.9rem; margin-bottom: 8px; }}
+      .words {{ font-size: 1rem; line-height: 2; margin-bottom: 8px; }}
       .words mark {{ color: #111827; border-radius: 4px; padding: 2px 4px; }}
       .legend-dot {{ display: inline-block; width: 10px; height: 10px; border-radius: 3px;
-                     margin: 0 4px 0 10px; vertical-align: middle; }}
+                     margin: 0 4px 0 12px; vertical-align: middle; }}
       .placeholder {{ color: {MUTED}; text-align: center; padding: 56px 12px; }}
+      /* Two score cards per row on phones, so the analyzer stays close to the top */
+      @media (max-width: 640px) {{
+        .st-key-scores [data-testid="stColumn"] {{ min-width: calc(50% - 0.5rem);
+                                                   flex: 1 1 calc(50% - 0.5rem); }}
+      }}
     </style>
     """,
     unsafe_allow_html=True,
@@ -227,19 +227,6 @@ LOGO = (
     '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>'
     '<path d="M9 10l2 2 4-4"></path></svg>'
 )
-ICON_SPAM = (
-    f'<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" '
-    f'stroke="{SPAM_COLOR}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-    '<path d="M12 9v4"></path><path d="M12 17h.01"></path>'
-    '<path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z">'
-    "</path></svg>"
-)
-ICON_HAM = (
-    f'<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" '
-    f'stroke="{HAM_COLOR}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
-    '<path d="M20 6L9 17l-5-5"></path></svg>'
-)
-
 # ── Header ────────────────────────────────────────────────────────────────────
 network_test = metrics["network"]["test"]
 baseline_test = metrics["baseline"]["test"]
@@ -248,18 +235,17 @@ st.markdown(
     f"""
     <div class="app-header">
       <div class="app-logo">{LOGO}</div>
-      <h1 class="app-title" style="margin:0;padding:0;font-size:1.45rem">SMS Spam Detector</h1>
-      <span class="app-badge">Keras network · words + characters</span>
+      <h1 style="margin:0;padding:0;font-size:1.5rem;font-weight:600">SMS Spam Detector</h1>
     </div>
-    <p class="app-subtitle">A neural network trained on the UCI SMS Spam Collection,
-    compared with a TF-IDF baseline on the same test set.</p>
+    <p class="app-subtitle">Paste an English SMS: two models call it spam or legit,
+    and show which words decided it</p>
     """,
     unsafe_allow_html=True,
 )
 
 kpis = [
     (
-        "Spam F1 · network",
+        "Network spam F1",
         fmt_num(network_test["f1"]),
         f"baseline {fmt_num(baseline_test['f1'])}"
         + (
@@ -283,16 +269,15 @@ kpis = [
         f"{network_test['confusion_matrix']['fn']} spams missed out of "
         f"{network_test['confusion_matrix']['fn'] + network_test['confusion_matrix']['tp']}",
     ),
-    ("Test set", fmt_int(metrics["data"]["test"]), "unique messages, unseen in training"),
+    ("Test set", fmt_int(metrics["data"]["test"]), "messages unseen in training"),
 ]
-for col, (label, value, note) in zip(st.columns(4), kpis, strict=True):
-    with col.container(border=True):
-        st.metric(label, value)
-        st.caption(note)
+with st.container(key="scores"):
+    for i, (col, (label, value, note)) in enumerate(zip(st.columns(4), kpis, strict=True)):
+        with col.container(border=True, height="stretch", key=f"card_score_{i}"):
+            st.metric(label, value)
+            st.caption(note)
 
-tab_analyse, tab_perf, tab_method = st.tabs(
-    [":material/search: Analyze", ":material/monitoring: Performance", ":material/school: Method"]
-)
+tab_analyse, tab_perf, tab_method = st.tabs(["Analyze", "Performance", "Method"])
 
 
 # ── Analyze ───────────────────────────────────────────────────────────────────
@@ -306,9 +291,9 @@ def proba_bar(model_key, proba):
         <div class="proba-fill" style="width:{proba * 100:.1f}%;background:{color}"></div>
         <div class="proba-threshold" style="left:{threshold * 100:.1f}%"></div>
       </div>
-      <div class="muted" style="margin-top:6px">Black mark: decision threshold
-        {fmt_num(threshold)}, set to target {fmt_pct(metrics["min_precision_target"], 0)}
-        precision.</div>
+      <div class="muted" style="margin-top:8px">Black mark: spam threshold at
+        {fmt_num(threshold)}, set for {fmt_pct(metrics["min_precision_target"], 0)}
+        precision</div>
     """
 
 
@@ -331,9 +316,7 @@ def render_result(result):
     model_key = selected_model()
     proba = result["probas"][model_key]
     label = verdict(model_key, proba)
-    is_spam = label == "Spam"
-    color = SPAM_COLOR if is_spam else HAM_COLOR
-    icon_bg = "#FDECEC" if is_spam else "#E7F0FB"
+    color = SPAM_COLOR if label == "Spam" else HAM_COLOR
     rows = ""
     for k in MODELS:
         p = result["probas"][k]
@@ -345,29 +328,26 @@ def render_result(result):
         )
     st.markdown(
         f"""
-        <div class="verdict">
-          <div class="verdict-icon" style="background:{icon_bg}">
-            {ICON_SPAM if is_spam else ICON_HAM}</div>
-          <div><div class="verdict-label" style="color:{color}">{label}</div>
-            <div class="muted">{MODELS[model_key]["by"]}</div></div>
-        </div>
+        <div class="verdict-label" style="color:{color}">{label}</div>
+        <div class="muted">{MODELS[model_key]["by"]}</div>
         {proba_bar(model_key, proba)}
         <div class="section-sep"></div>
-        <div style="font-weight:600;font-size:0.9rem">Both models on this message</div>
+        <div class="result-heading">Both models on this message</div>
         <div class="compare">
           <span class="muted">Model</span><span class="muted">P(spam)</span>
           <span class="muted">Verdict</span>{rows}
         </div>
         <div class="section-sep"></div>
-        <div style="font-weight:600;font-size:0.9rem;margin-bottom:4px">
-          Words driving the decision</div>
+        <div class="result-heading">Words driving the decision</div>
         <div class="words">{highlighted_words(result["effects"][model_key])}</div>
         <div class="muted">
           <span class="legend-dot" style="background:rgba(180,35,24,.45);margin-left:0"></span>
           pushes towards spam
           <span class="legend-dot" style="background:rgba(29,78,137,.45)"></span>
-          pushes towards legit · each word is removed in turn to measure its effect.
+          pushes towards legit
         </div>
+        <div class="muted" style="margin:4px 0 16px">
+          Measured by removing each word in turn</div>
         """,
         unsafe_allow_html=True,
     )
@@ -376,7 +356,7 @@ def render_result(result):
 with tab_analyse:
     col_input, col_result = st.columns([3, 2], gap="medium")
 
-    with col_input, st.container(border=True):
+    with col_input, st.container(border=True, key="card_input"):
         st.markdown("#### Message to analyze")
         st.segmented_control(
             "Model",
@@ -396,9 +376,7 @@ with tab_analyse:
             key="example_pick",
             on_change=use_example,
         )
-        predict_button = st.button(
-            "Analyze message", type="primary", icon=":material/search:", key="predict"
-        )
+        predict_button = st.button("Analyze message", type="primary", key="predict")
 
     if predict_button:
         message = user_input.strip()
@@ -424,13 +402,13 @@ with tab_analyse:
                 "effects": effects,
             }
 
-    with col_result, st.container(border=True):
+    with col_result, st.container(border=True, key="card_result"):
         st.markdown("#### Verdict")
         result = st.session_state.last_result
         if result is None:
             st.markdown(
                 '<div class="placeholder">Type or pick an SMS, then run the analysis '
-                "to see the verdict here.</div>",
+                "to see the verdict here</div>",
                 unsafe_allow_html=True,
             )
         elif result["error"]:
@@ -442,7 +420,7 @@ with tab_analyse:
             render_result(result)
 
     if st.session_state.history:
-        with st.container(border=True):
+        with st.container(border=True, key="card_history"):
             with st.container(horizontal=True, vertical_alignment="center"):
                 st.markdown("#### Session history")
                 st.space("stretch")
@@ -484,7 +462,6 @@ with tab_analyse:
 
 # ── Performance ───────────────────────────────────────────────────────────────
 def confusion_figure(cm):
-    z = [[cm["tn"], cm["fp"]], [cm["fn"], cm["tp"]]]
     text = [
         [
             plural(cm["tn"], "legit recognized", "legit recognized").replace(" ", "<br>", 1),
@@ -497,23 +474,25 @@ def confusion_figure(cm):
     ]
     fig = go.Figure(
         go.Heatmap(
-            z=[[math.log1p(v) for v in row] for row in z],
+            # Correct answers stay neutral, errors carry the color
+            z=[[0, 1], [1, 0]],
             x=["Predicted legit", "Predicted spam"],
             y=["Actual legit", "Actual spam"],
             text=text,
             texttemplate="%{text}",
             hoverinfo="skip",
-            colorscale=[[0, "#F3F4F6"], [1, ACCENT]],
+            colorscale=[[0, "#F3F4F6"], [1, "#F6D5D1"]],
             showscale=False,
             xgap=4,
             ygap=4,
         )
     )
-    fig.update_traces(textfont={"size": 14})
+    fig.update_traces(textfont={"size": 14, "color": "#111827"})
     fig.update_layout(
         height=280,
         margin={"t": 10, "b": 10, "l": 10, "r": 10},
-        yaxis={"autorange": "reversed"},
+        xaxis={"ticks": "", "showgrid": False},
+        yaxis={"autorange": "reversed", "ticks": "", "showgrid": False},
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         font={"family": "Inter, sans-serif", "color": "#111827"},
@@ -539,22 +518,28 @@ with tab_perf:
             [
                 {
                     "Model": name,
-                    "Precision": fmt_pct(m["test"]["precision"]),
-                    "Recall": fmt_pct(m["test"]["recall"]),
-                    "Spam F1": fmt_num(m["test"]["f1"]),
+                    "Precision": m["test"]["precision"] * 100,
+                    "Recall": m["test"]["recall"] * 100,
+                    "Spam F1": m["test"]["f1"],
                     "False alarms": m["test"]["confusion_matrix"]["fp"],
                     "Spams missed": m["test"]["confusion_matrix"]["fn"],
-                    "Threshold": fmt_num(m["threshold"]),
+                    "Threshold": m["threshold"],
                 }
                 for name, m in compared
             ]
         ),
         hide_index=True,
         width="stretch",
-        column_config={"Model": st.column_config.TextColumn(width="large")},
+        column_config={
+            "Model": st.column_config.TextColumn(width="large"),
+            "Precision": st.column_config.NumberColumn(format="%.1f%%"),
+            "Recall": st.column_config.NumberColumn(format="%.1f%%"),
+            "Spam F1": st.column_config.NumberColumn(format="%.3f"),
+            "Threshold": st.column_config.NumberColumn(format="%.3f"),
+        },
     )
     for col, key in zip(st.columns(2, gap="medium"), MODELS, strict=True):
-        with col.container(border=True):
+        with col.container(border=True, key=f"card_matrix_{key}"):
             st.markdown(f"**{MODELS[key]['label']}** · F1 {fmt_num(metrics[key]['test']['f1'])}")
             st.plotly_chart(
                 confusion_figure(metrics[key]["test"]["confusion_matrix"]),
@@ -563,7 +548,7 @@ with tab_perf:
                 key=f"cm_{key}",
             )
     st.caption(
-        "Reading: on this test set the network is the most cautious (a single false alarm) "
+        "On this test set the network is the most cautious (a single false alarm) "
         "while the baseline catches a few more spams. The F1 gap comes down to a few messages."
     )
 
@@ -572,20 +557,20 @@ with tab_perf:
 with tab_method:
     data = metrics["data"]
     col_data, col_limits = st.columns([3, 2], gap="medium")
-    with col_data.container(border=True):
+    with col_data.container(border=True, key="card_data"):
         st.markdown("#### Data and protocol")
         st.markdown(
             f"""
 - **Source**: UCI SMS Spam Collection, English SMS from the 2010s.
-- **Duplicates removed**: {fmt_int(data["messages_raw"])} → {fmt_int(data["messages_unique"])}
-  unique messages, {fmt_pct(data["spam_share"])} of them spam.
+- **Duplicates removed**: {fmt_int(data["messages_raw"])} messages down to
+  {fmt_int(data["messages_unique"])} unique, {fmt_pct(data["spam_share"])} of them spam.
 - **Split**: stratified 80 / 20 (seed 42), i.e. {fmt_int(data["train"])} training
   and {fmt_int(data["test"])} test messages.
 - **Threshold**: chosen on out-of-fold train predictions, never on the test set.
 - **Network architecture**: selected by 5-fold cross-validation on the train set.
 """
         )
-    with col_limits.container(border=True):
+    with col_limits.container(border=True, key="card_limits"):
         st.markdown("#### Limitations")
         st.markdown(
             "The messages are English SMS from the 2010s: today's scams "
@@ -596,7 +581,7 @@ with tab_method:
             f"[Code and notebook on GitHub]({REPO_URL}) · "
             f"[Retrain the models]({REPO_URL}/blob/main/train.py)"
         )
-    with st.container(border=True):
+    with st.container(border=True, key="card_models"):
         st.markdown("#### The two models")
         net = metrics["network"]
         st.dataframe(
@@ -633,7 +618,7 @@ st.markdown(
                 color:{MUTED};font-size:0.85rem;margin-top:1.5rem;padding-top:1rem;
                 border-top:1px solid #E5E7EB">
       <span>Data: UCI SMS Spam Collection · {fmt_int(metrics["data"]["messages_unique"])}
-        unique messages · educational project.</span>
+        unique messages · educational project</span>
       <span>Christophe Noret · <a href="{REPO_URL}" target="_blank">GitHub</a> ·
         <a href="{LINKEDIN_URL}" target="_blank">LinkedIn</a></span>
     </div>

@@ -54,7 +54,7 @@ def test_performance_tab_compares_both_models(app):
     perf = app.tabs[1]
     table = perf.dataframe[0].value
     for key in ("network", "baseline"):
-        assert fmt(METRICS[key]["test"]["f1"]) in table["Spam F1"].tolist()
+        assert METRICS[key]["test"]["f1"] in table["Spam F1"].tolist()
     # One confusion matrix per model.
     assert len(perf.get("plotly_chart")) == 2
 
